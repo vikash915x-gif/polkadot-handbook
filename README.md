@@ -21,6 +21,7 @@ Of course, the best place to start is always the [EasyA](https://www.easya.io) a
 - [Ecosystem Projects](#ecosystem-projects)
 - [Resources](#resources)
 - [Handy Code Snippets](#handy-code-snippets)
+- [Demos](#demos)
 - [Contributing](#contributing)
 
 ## Introduction
@@ -135,6 +136,10 @@ main().catch(console.error).finally(() => process.exit());
 These examples showcase:
 1. How to connect to subscribe to blocks.
 2. How to make transfers.
+
+## Demos
+
+- [NFT Marketplace with Royalties](./demos/nft-marketplace) - A Moonbase Alpha demo for minting NFTs, listing them for sale, and routing secondary-sale royalties to the original creator.
 
 ## Contributing
 

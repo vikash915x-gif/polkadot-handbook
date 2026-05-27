@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polkadot NFT Marketplace Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Moonbeam / Moonbase Alpha demo</p>
+          <h1>Royalty NFT Marketplace</h1>
+          <p class="lede">
+            Mint NFTs, list them for sale, and route secondary-sale royalties to the original
+            creator.
+          </p>
+        </div>
+        <button id="connectWallet">Connect wallet</button>
+      </header>
+
+      <section class="panel status-panel">
+        <label>
+          Contract address
+          <input id="contractAddress" placeholder="0x..." autocomplete="off" />
+        </label>
+        <button id="loadContract">Load contract</button>
+        <p id="walletStatus">Wallet not connected.</p>
+      </section>
+
+      <section class="grid">
+        <form id="mintForm" class="panel">
+          <h2>Mint NFT</h2>
+          <label>
+            Metadata URI
+            <input id="tokenUri" value="ipfs://example-metadata.json" required />
+          </label>
+          <label>
+            Royalty percent
+            <input id="royaltyPercent" type="number" min="0" max="10" step="0.1" value="5" />
+          </label>
+          <button type="submit">Mint</button>
+        </form>
+
+        <form id="listForm" class="panel">
+          <h2>List NFT</h2>
+          <label>
+            Token ID
+            <input id="listTokenId" type="number" min="1" required />
+          </label>
+          <label>
+            Price in DEV
+            <input id="listPrice" type="number" min="0" step="0.001" value="1" required />
+          </label>
+          <button type="submit">List for sale</button>
+        </form>
+
+        <form id="buyForm" class="panel">
+          <h2>Buy NFT</h2>
+          <label>
+            Token ID
+            <input id="buyTokenId" type="number" min="1" required />
+          </label>
+          <button type="submit">Buy listed NFT</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>Marketplace state</h2>
+          <button id="refreshState">Refresh</button>
+        </div>
+        <div id="marketplaceState" class="state-list">Load a contract to inspect listings.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Event log</h2>
+        <pre id="eventLog">Ready.</pre>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.15.0/dist/ethers.umd.min.js"></script>
+    <script src="./abi.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
